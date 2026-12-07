@@ -1,0 +1,30 @@
+name: WorkFlow
+
+on: 
+	push
+	workflow_dispatch:
+	
+
+jobs:
+	Push-Aktiv:
+		runs-on: ubuntu-latest
+		steps:
+			- name: Hent koden 
+       				uses: actions/checkout@v6
+
+			-name: sig hej
+				run: echo "Hej fra GitHub Actions!"
+
+			-name: Udskriv Repository
+			run: |
+				echo "Repo:    ${{ github.repository }}" 
+				echo "Branch:  ${{ github.ref_name }}" 
+				echo "Commit:  ${{ github.sha }}" 
+				echo "Actor:   ${{ github.actor}}"
+
+			-name: Viser .NET SDK'er og Docker-version
+			-run: |
+				echo "Docker version" docker --version
+				echo "Dotnet versrion" dotnet --version
+
+				
