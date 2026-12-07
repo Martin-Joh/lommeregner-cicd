@@ -1,7 +1,7 @@
 name: WorkFlow
 
 on: 
-	push
+	push:
 	workflow_dispatch:
 	
 
@@ -26,5 +26,3 @@ jobs:
 			-run: |
 				echo "Docker version" docker --version
 				echo "Dotnet versrion" dotnet --version
-
-				
